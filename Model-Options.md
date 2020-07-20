@@ -7,17 +7,17 @@
 _Option 1: Statistical Model_
 
 
-* We create a dataset of variables *x*, which are attributes associated with a specific content id. For instance: 
+* We create a dataset of variables **x**, which are attributes associated with a specific content id. For instance: 
 
 Popularity Score | Location | Content Size
 
-* To these variables *x *we associate some variable *y*, which is the _label_, the value we are trying to predict. This could correspond to the number of coins gained in a week from hosting content with attributes *x. *We then create pairs of (*x,y*)* *variables.  From this we can fit some statistical model to predict *y *when receiving new attributes *x*. We then weight the probability of selecting some content for a miner by the predicted *y*, that way unpopular content still finds some hosts but _most_ of the time popular content is linked to a miner. 
-* Consider for example if the miner has the option of hosting content A, B and C with associated *y* predictions 1000, 500, 10. We would link content A 1000 / (1000 + 500 + 10) = 66% of the time to miners. 
-* The alternative is to always serve the content with the highest predicted label *y.*
-* Architecture: This option requires a modular architecture with a python service communicating with the JS node: (Node) ↔ (Python), where the arrows from the Node to Python Service represent the node sending new data *x* for the model, hosted in the python service, to make a prediction *y* on. The model then picks a content i.d and sends it back to the node (represented by the arrow from the Python Service to the node), which itself then connects this content to a miner . 
+* To these variables *x *we associate some variable **y**, which is the _label_, the value we are trying to predict. This could correspond to the number of coins gained in a week from hosting content with attributes **x**. We then create pairs of (**x**,**y**) variables.  From this we can fit some statistical model to predict **y** when receiving new attributes **x**. We then weight the probability of selecting some content for a miner by the predicted *y*, that way unpopular content still finds some hosts but _most_ of the time popular content is linked to a miner. 
+* Consider for example if the miner has the option of hosting content A, B and C with associated **y** predictions 1000, 500, 10. We would link content A 1000 / (1000 + 500 + 10) = 66% of the time to miners. 
+* The alternative is to always serve the content with the highest predicted label **y**
+* Architecture: This option requires a modular architecture with a python service communicating with the JS node: (Node) ↔ (Python), where the arrows from the Node to Python Service represent the node sending new data **x** for the model, hosted in the python service, to make a prediction *y* on. The model then picks a content i.d and sends it back to the node (represented by the arrow from the Python Service to the node), which itself then connects this content to a miner . 
 * Pros: 
-    * Allows for a statistical model to automatically infer which attributes *x *are important. We can throw more and more attributes at it, retrain it, and it will adapt accordingly. As such it can learn and grow automatically as we gather more information.
-    *  It allows us to directly optimise for a label *y*. 
+    * Allows for a statistical model to automatically infer which attributes **x** are important. We can throw more and more attributes at it, retrain it, and it will adapt accordingly. As such it can learn and grow automatically as we gather more information.
+    *  It allows us to directly optimise for a label **y**. 
     * Architecture is modular so we can just swap out models as we iterate and improve on them. 
 * Cons: 
     * Oftentimes picking *y* can be more difficult than one thinks. Do we want to predict the number of filecoins gained after a week, after a month, or even a year ? Or rather do we just want to predict a binary variable where we predict whether the gains from hosting the content are larger than the cost of hosting it, i.e would a miner profit from hosting this content or lose money ? 
